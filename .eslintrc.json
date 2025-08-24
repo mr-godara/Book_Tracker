@@ -1,0 +1,14 @@
+{
+  "root": true,
+  "overrides": [
+    {
+      "files": ["packages/backend/**/*.ts"],
+      "extends": ["plugin:@typescript-eslint/recommended"],
+      "parser": "@typescript-eslint/parser",
+      "plugins": ["@typescript-eslint"]
+    },
+    {
+      "files": ["packages/frontend/**/*.{ts,tsx}"]
+    }
+  ]
+}

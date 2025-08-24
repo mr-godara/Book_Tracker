@@ -1,0 +1,22 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum BookStatus {
+  COMPLETED
+  READING
+  WANT_TO_READ
+}
+
+model Book {
+  id        String     @id @default(uuid())
+  title     String
+  author    String
+  status    BookStatus @default(WANT_TO_READ)
+  createdAt DateTime   @default(now())
+}

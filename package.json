@@ -1,0 +1,11 @@
+{
+  "name": "book-tracker",
+  "private": true,
+  "workspaces": ["packages/*"],
+  "scripts": {
+    "dev": "docker compose up --build",
+    "down": "docker compose down -v",
+    "seed": "docker compose exec backend node -e \"require('ts-node/register'); require('./prisma/seed.ts');\"",
+    "migrate": "docker compose exec backend npx prisma migrate deploy"
+  }
+}
